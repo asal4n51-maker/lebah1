@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+
+@keyframes bee-wing-flutter {
+  0%, 100% {
+    transform: scaleY(1) rotate(0deg);
+  }
+  50% {
+    transform: scaleY(0.55) rotate(-14deg);
+  }
+}
+
+@keyframes bee-flight-1 {
+  0% {
+    transform: translate(-10vw, 18vh) rotate(8deg);
+  }
+  25% {
+    transform: translate(28vw, 8vh) rotate(-6deg);
+  }
+  50% {
+    transform: translate(65vw, 22vh) rotate(10deg);
+  }
+  75% {
+    transform: translate(92vw, 10vh) rotate(-4deg);
+  }
+  100% {
+    transform: translate(115vw, 18vh) rotate(6deg);
+  }
+}
+
+@keyframes bee-flight-2 {
+  0% {
+    transform: translate(112vw, 72vh) scaleX(-1) rotate(6deg);
+  }
+  30% {
+    transform: translate(74vw, 60vh) scaleX(-1) rotate(-8deg);
+  }
+  65% {
+    transform: translate(35vw, 78vh) scaleX(-1) rotate(8deg);
+  }
+  100% {
+    transform: translate(-15vw, 66vh) scaleX(-1) rotate(-4deg);
+  }
+}
+
+@keyframes bee-flight-3 {
+  0% {
+    transform: translate(-12vw, 82vh) rotate(-10deg);
+  }
+  35% {
+    transform: translate(24vw, 56vh) rotate(6deg);
+  }
+  70% {
+    transform: translate(72vw, 34vh) rotate(-8deg);
+  }
+  100% {
+    transform: translate(115vw, 24vh) rotate(4deg);
+  }
+}
+
+@keyframes bee-hover-bob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(4deg);
+  }
+}
+
+.animate-bee-wing {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: bee-wing-flutter 0.16s ease-in-out infinite;
+}
+
+.animate-bee-flight-1 {
+  animation: bee-flight-1 18s linear infinite;
+}
+
+.animate-bee-flight-2 {
+  animation: bee-flight-2 22s linear infinite;
+}
+
+.animate-bee-flight-3 {
+  animation: bee-flight-3 25s linear infinite;
+}
+
+.animate-bee-bob {
+  animation: bee-hover-bob 3.2s ease-in-out infinite;
+}
+

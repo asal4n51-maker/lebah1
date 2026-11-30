@@ -1,0 +1,6 @@
+{
+  "name": "NusaNet NOC — Monitoring & Manajemen RT/RW Net",
+  "description": "Sistem monitoring jaringan RT/RW Net terpadu untuk pemantauan router MikroTik, OLT/ODP FTTH, pelanggan PPPoE, voucher hotspot, billing tagihan, dan tiket gangguan.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}
